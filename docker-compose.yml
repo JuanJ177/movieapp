@@ -1,0 +1,29 @@
+version: '3'
+
+services:
+
+  mongodb:
+    image: mongo
+    container_name: movie-mongo
+    ports:
+      - "27017:27017"
+
+  movies-service:
+    build: ./movies-service
+    ports:
+      - "3001:3001"
+
+  users-service:
+    build: ./users-service
+    ports:
+      - "3002:3002"
+
+  favorites-service:
+    build: ./favorites-service
+    ports:
+      - "3003:3003"
+
+  ratings-service:
+    build: ./ratings-service
+    ports:
+      - "3004:3004"   

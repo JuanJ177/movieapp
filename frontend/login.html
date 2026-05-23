@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Iniciar Sesión
+    </title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+
+            <h1>
+                🎬 MovieApp
+            </h1>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Usuario"
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Contraseña"
+            >
+
+            <button onclick="login()">
+                Iniciar Sesión
+            </button>
+
+            <div class="auth-link">
+
+                ¿No tienes cuenta?
+
+                <a href="register.html">
+                    Regístrate
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        async function login(){
+
+            const username =
+                document.getElementById(
+                    "username"
+                ).value;
+
+            const password =
+                document.getElementById(
+                    "password"
+                ).value;
+
+            const response = await fetch(
+                "http://localhost:3002/login",
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify({
+                        username,
+                        password
+                    })
+                }
+            );
+
+            const data =
+                await response.json();
+
+            if(data.message === "Login exitoso"){
+
+                localStorage.setItem(
+                    "user",
+                    username
+                );
+
+                window.location.href =
+                    "index.html";
+
+            }else{
+
+                alert(
+                    "Usuario o contraseña incorrectos"
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

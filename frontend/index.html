@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        MovieApp
+    </title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎬 MovieApp
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="favorites.html">
+                Favoritos
+            </a>
+
+            <a href="ratings.html">
+                Calificaciones
+            </a>
+
+            <a href="system.html">
+                System
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            Descubre películas increíbles
+        </h1>
+
+        <p>
+            Busca, guarda favoritos y califica tus películas favoritas
+        </p>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar película..."
+            >
+
+            <button onclick="buscarPeliculas()">
+                Buscar
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOVIES -->
+
+    <div class="movies" id="moviesContainer">
+
+    </div>
+
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

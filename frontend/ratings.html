@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Mis Calificaciones
+    </title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎬 MovieApp
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="favorites.html">
+                Favoritos
+            </a>
+
+            <a href="ratings.html">
+                Calificaciones
+            </a>
+
+            <a href="system.html">
+                System
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            ⭐ Mis Calificaciones
+        </h1>
+
+        <p>
+            Tus películas calificadas y reseñas
+        </p>
+
+    </section>
+
+
+    <!-- RATINGS -->
+
+    <div class="movies" id="ratingsContainer">
+
+    </div>
+
+
+
+    <script>
+
+        async function cargarRatings(){
+
+            const username =
+                localStorage.getItem("user");
+
+            const response = await fetch(
+                `http://localhost:3004/ratings/${username}`
+            );
+
+            const ratings =
+                await response.json();
+
+            const container =
+                document.getElementById(
+                    "ratingsContainer"
+                );
+
+            container.innerHTML = "";
+
+
+
+            ratings.forEach(movie => {
+
+                let stars = "";
+
+                for(let i = 0; i < movie.rating; i++){
+
+                    stars += "⭐";
+
+                }
+
+
+
+                container.innerHTML += `
+                
+                <div class="movie-card">
+
+                    <img src="${movie.poster}">
+
+                    <div class="movie-info">
+
+                        <h3>
+                            ${movie.movieTitle}
+                        </h3>
+
+                        <p style="
+                            margin-top:10px;
+                            font-size:18px;
+                        ">
+                            ${stars}
+                        </p>
+
+                        ${
+                            movie.review
+                            ?
+                            `
+                            <p style="
+                                margin-top:15px;
+                                color:#bbb;
+                                line-height:1.6;
+                            ">
+                                "${movie.review}"
+                            </p>
+                            `
+                            :
+                            ""
+                        }
+
+                        <button 
+                            class="share-btn"
+                            onclick="downloadReview(
+                                '${movie.movieTitle}',
+                                '${movie.poster}',
+                                '${stars}',
+                                \`${movie.review || ""}\`
+                            )"
+                        >
+                            Compartir reseña
+                        </button>
+
+                    </div>
+
+                </div>
+                
+                `;
+
+            });
+
+        }
+
+
+
+        async function downloadReview(
+            title,
+            poster,
+            stars,
+            review
+        ){
+
+            const shareDiv =
+                document.createElement("div");
+
+
+
+            shareDiv.style.width =
+                "700px";
+
+            shareDiv.style.height =
+                "350px";
+
+            shareDiv.style.background =
+                "#111";
+
+            shareDiv.style.display =
+                "flex";
+
+            shareDiv.style.padding =
+                "25px";
+
+            shareDiv.style.gap =
+                "25px";
+
+            shareDiv.style.color =
+                "white";
+
+            shareDiv.style.fontFamily =
+                "Arial";
+
+            shareDiv.style.borderRadius =
+                "20px";
+
+
+
+            shareDiv.innerHTML = `
+            
+                <img 
+                    src="${poster}"
+                    style="
+                        width:220px;
+                        height:300px;
+                        object-fit:cover;
+                        border-radius:15px;
+                    "
+                >
+
+                <div style="
+                    display:flex;
+                    flex-direction:column;
+                    justify-content:center;
+                ">
+
+                    <span style="
+                        color:#00bfff;
+                        letter-spacing:1px;
+                        margin-bottom:10px;
+                    ">
+                        🎬 MOVIEAPP
+                    </span>
+
+                    <h1 style="
+                        font-size:42px;
+                        margin-bottom:20px;
+                    ">
+                        ${title}
+                    </h1>
+
+                    <div style="
+                        font-size:28px;
+                        margin-bottom:20px;
+                    ">
+                        ${stars}
+                    </div>
+
+                    <p style="
+                        color:#ccc;
+                        line-height:1.7;
+                        font-size:18px;
+                        max-width:350px;
+                    ">
+                        "${review}"
+                    </p>
+
+                    <span style="
+                        margin-top:20px;
+                        color:#888;
+                    ">
+                        Reviewed on MovieApp
+                    </span>
+
+                </div>
+            
+            `;
+
+
+
+            document.body.appendChild(
+                shareDiv
+            );
+
+
+
+            const canvas =
+                await html2canvas(
+                    shareDiv
+                );
+
+
+
+            const link =
+                document.createElement("a");
+
+            link.download =
+                "movie-review.png";
+
+            link.href =
+                canvas.toDataURL();
+
+            link.click();
+
+
+
+            document.body.removeChild(
+                shareDiv
+            );
+
+        }
+
+
+
+        cargarRatings();
+
+    </script>
+
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+</body>
+
+</html>

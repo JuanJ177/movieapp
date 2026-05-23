@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Mis Favoritos
+    </title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body class="favorites-page">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎬 MovieApp
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="favorites.html">
+                Favoritos
+            </a>
+
+            <a href="ratings.html">
+                Calificaciones
+            </a>
+
+            <a href="system.html">
+                System
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            ❤️ Mis Favoritos
+        </h1>
+
+        <p>
+            Tus películas favoritas guardadas
+        </p>
+
+    </section>
+
+
+    <!-- FAVORITES -->
+
+    <div class="movies" id="favoritesContainer">
+
+    </div>
+
+
+
+    <script>
+
+        async function cargarFavoritos(){
+
+            const username =
+                localStorage.getItem("user");
+
+            const response = await fetch(
+                `http://localhost:3003/favorites/${username}`
+            );
+
+            const favorites =
+                await response.json();
+
+            const container =
+                document.getElementById(
+                    "favoritesContainer"
+                );
+
+            container.innerHTML = "";
+
+            favorites.forEach(movie => {
+
+                container.innerHTML += `
+                
+                <div class="movie-card">
+
+                    <img src="${movie.poster}">
+
+                    <div class="movie-info">
+
+                        <h3>
+                            ${movie.movieTitle}
+                        </h3>
+
+                        <p>
+                            ❤️ Guardada en favoritos
+                        </p>
+
+                    </div>
+
+                </div>
+                
+                `;
+
+            });
+
+        }
+
+
+        cargarFavoritos();
+
+    </script>
+
+</body>
+
+</html>

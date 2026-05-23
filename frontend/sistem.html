@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        System Dashboard
+    </title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🎬 MovieApp
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Inicio
+            </a>
+
+            <a href="favorites.html">
+                Favoritos
+            </a>
+
+            <a href="ratings.html">
+                Calificaciones
+            </a>
+
+            <a href="system.html">
+                System
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            ⚙️ Microservices Dashboard
+        </h1>
+
+        <p>
+            Estado de los microservicios del sistema
+        </p>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard-container">
+
+        <div class="service-card">
+
+            <h2>
+                🎬 Movies Service
+            </h2>
+
+            <p class="online">
+                🟢 ONLINE
+            </p>
+
+            <span>
+                Puerto: 3001
+            </span>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <h2>
+                👤 Users Service
+            </h2>
+
+            <p class="online">
+                🟢 ONLINE
+            </p>
+
+            <span>
+                Puerto: 3002
+            </span>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <h2>
+                ❤️ Favorites Service
+            </h2>
+
+            <p class="online">
+                🟢 ONLINE
+            </p>
+
+            <span>
+                Puerto: 3003
+            </span>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <h2>
+                ⭐ Ratings Service
+            </h2>
+
+            <p class="online">
+                🟢 ONLINE
+            </p>
+
+            <span>
+                Puerto: 3004
+            </span>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <h2>
+                🗄️ MongoDB
+            </h2>
+
+            <p class="online">
+                🟢 ONLINE
+            </p>
+
+            <span>
+                Puerto: 27017
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGS -->
+
+    <div class="logs-section">
+
+        <h2 style="margin-bottom:20px;">
+            📜 System Logs
+        </h2>
+
+        <div id="logs">
+
+            [Movies Service] Ready...<br><br>
+
+            [Users Service] Ready...<br><br>
+
+            [Favorites Service] Ready...<br><br>
+
+            [Ratings Service] Ready...<br><br>
+
+            [MongoDB] Connected...
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
