@@ -1,0 +1,38 @@
+services:
+
+  - type: web
+    name: movies-service
+    runtime: node
+    rootDir: movies-service
+    buildCommand: npm install
+    startCommand: node server.js
+
+  - type: web
+    name: users-service
+    runtime: node
+    rootDir: users-service
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
+
+  - type: web
+    name: favorites-service
+    runtime: node
+    rootDir: favorites-service
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
+
+  - type: web
+    name: ratings-service
+    runtime: node
+    rootDir: ratings-service
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false
