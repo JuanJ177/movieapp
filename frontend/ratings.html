@@ -77,7 +77,7 @@
                 localStorage.getItem("user");
 
             const response = await fetch(
-                `http://localhost:3004/ratings/${username}`
+                `https://ratings-service-production.up.railway.app${username}`
             );
 
             const ratings =

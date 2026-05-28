@@ -9,63 +9,67 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
+/* =========================
+   MONGO SAFE CONNECT
+========================= */
+
+const MONGO_URI = process.env.MONGO_URI;
+
+if (!MONGO_URI) {
+    console.error("❌ MONGO_URI no definida");
+    process.exit(1);
+}
+
+mongoose.connect(MONGO_URI)
 .then(() => {
     console.log("MongoDB conectado");
 })
 .catch((err) => {
-    console.log(err);
+    console.log("Mongo error:", err);
+    process.exit(1);
 });
 
+/* =========================
+   MODEL
+========================= */
 
 const UserSchema = new mongoose.Schema({
-
     username: {
         type: String,
         required: true
     },
-
     password: {
         type: String,
         required: true
     }
-
 });
 
 const User = mongoose.model("User", UserSchema);
 
+/* =========================
+   ROUTES
+========================= */
 
 // REGISTER
 app.post("/register", async (req, res) => {
-
     try {
-
         const { username, password } = req.body;
 
         if (!username || !password) {
-
             return res.status(400).json({
                 message: "Faltan datos"
             });
-
         }
 
-        const existingUser = await User.findOne({
-            username
-        });
+        const existingUser = await User.findOne({ username });
 
         if (existingUser) {
-
             return res.status(400).json({
                 message: "Usuario ya existe"
             });
-
         }
 
-        const newUser = new User({
-            username,
-            password
-        });
+        const newUser = new User({ username, password });
 
         await newUser.save();
 
@@ -74,23 +78,17 @@ app.post("/register", async (req, res) => {
         });
 
     } catch (error) {
-
         console.log(error);
 
         res.status(500).json({
             message: "Error del servidor"
         });
-
     }
-
 });
-
 
 // LOGIN
 app.post("/login", async (req, res) => {
-
     try {
-
         const { username, password } = req.body;
 
         const user = await User.findOne({
@@ -99,11 +97,9 @@ app.post("/login", async (req, res) => {
         });
 
         if (!user) {
-
             return res.status(401).json({
                 message: "Credenciales incorrectas"
             });
-
         }
 
         res.json({
@@ -112,20 +108,20 @@ app.post("/login", async (req, res) => {
         });
 
     } catch (error) {
-
         console.log(error);
 
         res.status(500).json({
             message: "Error del servidor"
         });
-
     }
-
 });
 
+/* =========================
+   RAILWAY PORT FIX
+========================= */
 
-app.listen(3002, () => {
+const PORT = process.env.PORT || 3000;
 
-    console.log("Users service running on port 3002");
-
+app.listen(PORT, () => {
+    console.log("Users service running on port", PORT);
 });

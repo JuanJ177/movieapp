@@ -12,18 +12,26 @@ services:
     build: ./movies-service
     ports:
       - "3001:3001"
+    environment:
+      - MONGO_URI=mongodb://movie-mongo:27017/movies
 
   users-service:
     build: ./users-service
     ports:
       - "3002:3002"
+    environment:
+      - MONGO_URI=mongodb://movie-mongo:27017/movies
 
   favorites-service:
     build: ./favorites-service
     ports:
       - "3003:3003"
+    environment:
+      - MONGO_URI=mongodb://movie-mongo:27017/movies
 
   ratings-service:
     build: ./ratings-service
     ports:
-      - "3004:3004"   
+      - "3004:3004"
+    environment:
+      - MONGO_URI=mongodb://movie-mongo:27017/movies

@@ -9,56 +9,55 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
+/* =========================
+   MONGO CONNECT (MEJORADO)
+========================= */
+
+const MONGO_URI = process.env.MONGO_URI;
+
+if (!MONGO_URI) {
+    console.error("❌ MONGO_URI no definida");
+    process.exit(1);
+}
+
+mongoose.connect(MONGO_URI)
 .then(() => {
     console.log("MongoDB conectado");
 })
 .catch((err) => {
-    console.log(err);
+    console.log("Mongo error:", err);
+    process.exit(1);
 });
 
+/* =========================
+   MODEL
+========================= */
 
 const FavoriteSchema = new mongoose.Schema({
-
     username: String,
     movieTitle: String,
     poster: String
-
 });
 
-const Favorite = mongoose.model(
-    "Favorite",
-    FavoriteSchema
-);
+const Favorite = mongoose.model("Favorite", FavoriteSchema);
 
+/* =========================
+   ROUTES
+========================= */
 
-// AGREGAR FAVORITO
 app.post("/favorites", async (req, res) => {
-
     try {
+        const { username, movieTitle, poster } = req.body;
 
-        const {
+        const existingFavorite = await Favorite.findOne({
             username,
-            movieTitle,
-            poster
-        } = req.body;
+            movieTitle
+        });
 
-        const existingFavorite =
-            await Favorite.findOne({
-                username,
-                movieTitle
-            });
+        if (existingFavorite) {
+            await Favorite.deleteOne({ _id: existingFavorite._id });
 
-        if(existingFavorite){
-
-            await Favorite.deleteOne({
-                _id: existingFavorite._id
-            });
-
-            return res.json({
-                favorite: false
-            });
-
+            return res.json({ favorite: false });
         }
 
         const favorite = new Favorite({
@@ -69,50 +68,40 @@ app.post("/favorites", async (req, res) => {
 
         await favorite.save();
 
-        res.json({
-            favorite: true
-        });
+        res.json({ favorite: true });
 
     } catch (error) {
-
         console.log(error);
 
         res.status(500).json({
             message: "Error del servidor"
         });
-
     }
-
 });
 
-
-// OBTENER FAVORITOS
 app.get("/favorites/:username", async (req, res) => {
-
     try {
-
-        const favorites =
-            await Favorite.find({
-                username: req.params.username
-            });
+        const favorites = await Favorite.find({
+            username: req.params.username
+        });
 
         res.json(favorites);
 
     } catch (error) {
-
         console.log(error);
 
         res.status(500).json({
             message: "Error del servidor"
         });
-
     }
-
 });
 
+/* =========================
+   RAILWAY PORT FIX
+========================= */
 
-app.listen(3003, () => {
+const PORT = process.env.PORT || 3000;
 
-    console.log("Favorites service running on port 3003");
-
+app.listen(PORT, () => {
+    console.log("Favorites service running on port", PORT);
 });
